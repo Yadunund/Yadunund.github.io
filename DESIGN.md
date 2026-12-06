@@ -42,13 +42,13 @@ Each issue picks one fill color (`color` field in `data/projects.js`). Text on b
 - **Power card** (`.power`): trading card, flips on hover/tap to list skills.
 - **Placeholder** (`.ph`): halftone panel with line-art robot + "MEDIA INCOMING" and the expected file path.
 
-## 5. Motion — flip-through motion comic
+## 5. Motion — calm flip-through
 
-GSAP + ScrollTrigger over native scrolling (no smooth-scroll library, no scrubbed tweens): every entrance fires once, lasts ≤0.5s, and animates only transform, opacity or clip-path.
-- **Pages:** every issue, Talks, Workshop and Origins is a `.page`. Splash and panels share one transition flow, cycled by page order so neighbours never repeat: `turn` (splash swings in on its left spine with a fading `.turn-shade`; panels wipe down), `slam` (splash punches in; panels pop with a tilt), `slide` (splash slides in from the right; panels alternate sides), `wipe` (diagonal reveal; panels wipe left to right), `drop` (splash bounces down; panels flip up). The chosen flow is written to `data-flow` on the page. No "Meanwhile" strips between issues.
+GSAP + ScrollTrigger over native scrolling (no smooth-scroll library, no scrubbed tweens). Motion stays out of the reader's way: the cover gets the one big entrance, everything after it is brief and the same everywhere.
+- **Pages:** every issue, Talks, Workshop and Origins is a `.page`. Its splash turns in once on its left spine (`rotateY` −20° desktop / −12° phone → 0°, 0.3s, with a fading `.turn-shade`). The page snaps gently to each splash (`scroll-snap-type: y proximity`), so stopping near an issue settles on its first page. No "Meanwhile" strips between issues.
 - **Navigation:** page-curl corner on each splash, floating ◀ ▶ pager, and ←/→ keys jump page to page.
-- **Panels:** enter one at a time in the page's flow, then caption slides, stats pop, bubbles pop, body text follows.
-- Videos autoplay muted only while visible. `prefers-reduced-motion: reduce` disables tweens; paging still works.
+- **Panels, cards, back issues:** fade up once (16px, 0.25s, short stagger). Captions, stats and bubbles do not animate separately.
+- Videos autoplay muted only while visible. `prefers-reduced-motion: reduce` disables tweens; paging and snapping still work.
 
 ## 6. Layout
 

@@ -1,5 +1,5 @@
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--topbar) + 12px); }
+html { -webkit-text-size-adjust: 100%; scroll-snap-type: y proximity; scroll-padding-top: calc(var(--topbar) + 12px); }
 body {
   margin: 0;
   background: var(--canvas);
@@ -565,7 +565,7 @@ main { padding-top: var(--topbar); }
 .page { perspective: 1800px; perspective-origin: 0% 30%; overflow-x: clip; }
 .issue.page { margin-top: 88px; }
 .talks.page, .workshop.page { margin-top: 96px; }
-.issue-head, .onair-head, .annual-head, .origins-head { transform-style: preserve-3d; backface-visibility: hidden; }
+.issue-head, .onair-head, .annual-head, .origins-head { transform-style: preserve-3d; backface-visibility: hidden; scroll-snap-align: start; }
 .turn-shade {
   position: absolute;
   inset: 0;

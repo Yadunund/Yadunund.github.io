@@ -98,14 +98,9 @@
   if (desktop) gsap.to(".cover-burst", { rotate: 12, scale: 1.06, yoyo: true, repeat: -1, duration: 1.4, ease: "sine.inOut", delay: 2 });
 
   const once = (el, start = "top 88%") => ({ trigger: el, start, once: true });
-  gsap.utils.toArray(".meanwhile span").forEach((el) =>
-    gsap.from(el, { scale: 0.4, rotate: -12, opacity: 0, duration: 0.5, ease: "back.out(2.4)", scrollTrigger: once(el) })
-  );
-  gsap.utils.toArray(".intro, .socials").forEach((el) =>
-    gsap.from(el, { y: 30, opacity: 0, duration: 0.7, ease: "power3.out", scrollTrigger: once(el) })
-  );
-  gsap.utils.toArray(".section-title").forEach((el) =>
-    gsap.from(el, { x: -40, opacity: 0, duration: 0.5, ease: "power3.out", scrollTrigger: once(el) })
+  const quiet = { y: 16, opacity: 0, duration: 0.25, ease: "power2.out", clearProps: "transform,opacity" };
+  gsap.utils.toArray(".meanwhile span, .intro, .socials, .section-title").forEach((el) =>
+    gsap.from(el, { ...quiet, scrollTrigger: once(el) })
   );
 
   // build section animations in small idle-time chunks so first scroll isn't blocked
@@ -118,95 +113,24 @@
   };
   const later = (fn) => queue.push(fn);
 
-  // every page enters with its own transition (cycled by page order) so the flip-through never repeats back to back;
-  // all entrances fire once, short and transform/opacity/clip-path only, so scrolling stays on the native fast path
-  const clear = "transform,opacity,clipPath";
-  const FLOWS = [
-    {
-      name: "turn",
-      head: (h, shade) =>
-        gsap.timeline()
-          .fromTo(h, { rotateY: desktop ? -55 : -30, transformOrigin: "0% 50%" }, { rotateY: 0, duration: 0.5, ease: "power3.out", clearProps: "transform" })
-          .fromTo(shade, { opacity: 0.8 }, { opacity: 0, duration: 0.5, ease: "power1.out" }, 0),
-      panel: (el) => gsap.fromTo(el, { clipPath: "inset(0% 0% 100% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.4, ease: "power3.inOut", clearProps: clear }),
-    },
-    {
-      name: "slam",
-      head: (h) => gsap.from(h, { scale: 1.12, y: -24, opacity: 0, duration: 0.38, ease: "back.out(2.2)", clearProps: clear }),
-      panel: (el, k) => gsap.from(el, { scale: 0.82, rotate: k % 2 ? 3 : -3, opacity: 0, duration: 0.34, ease: "back.out(2.4)", clearProps: clear }),
-    },
-    {
-      name: "slide",
-      head: (h) => gsap.fromTo(h, { xPercent: 18, clipPath: "inset(0% 0% 0% 100%)" }, { xPercent: 0, clipPath: "inset(0% 0% 0% 0%)", duration: 0.42, ease: "power4.out", clearProps: clear }),
-      panel: (el, k) => gsap.from(el, { xPercent: k % 2 ? 24 : -24, opacity: 0, duration: 0.36, ease: "power3.out", clearProps: clear }),
-    },
-    {
-      name: "wipe",
-      head: (h) => gsap.fromTo(h, { clipPath: "polygon(0% 0%, 0% 0%, 0% 100%, 0% 100%)" }, { clipPath: "polygon(0% 0%, 130% 0%, 100% 100%, -30% 100%)", duration: 0.45, ease: "power2.inOut", clearProps: clear }),
-      panel: (el) => gsap.fromTo(el, { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.38, ease: "power3.inOut", clearProps: clear }),
-    },
-    {
-      name: "drop",
-      head: (h) => gsap.from(h, { yPercent: -18, rotate: -2.5, opacity: 0, duration: 0.45, ease: "bounce.out", clearProps: clear }),
-      panel: (el) => gsap.from(el, { y: 40, rotateX: -35, transformOrigin: "50% 0%", opacity: 0, duration: 0.4, ease: "back.out(1.8)", clearProps: clear }),
-    },
-  ];
-
-  const contentIn = (el, tl, at) => {
-    tl.from(el.querySelectorAll(":scope > .caption"), { x: -20, opacity: 0, duration: 0.22 }, at)
-      .from(el.querySelectorAll(".stat-block b"), { scale: 0.4, opacity: 0, duration: 0.3, ease: "back.out(2.2)" }, at)
-      .from(el.querySelectorAll(":scope > .bubble, .bubble.solo"), { scale: 0, transformOrigin: "85% 110%", duration: 0.28, ease: "back.out(2.5)" }, at + 0.08)
-      .from(el.querySelectorAll(".panel-body > *:not(.bubble)"), { y: 10, opacity: 0, stagger: 0.04, duration: 0.22 }, at + 0.05);
-    return tl;
-  };
-
-  const heads = gsap.utils.toArray(".issue-head, .onair-head, .annual-head, .origins-head");
-  heads.forEach((head, i) => later(() => {
-    const flow = FLOWS[i % FLOWS.length];
-    const page = head.closest(".page");
-    if (page) page.dataset.flow = flow.name;
+  // calm reading: each splash turns once, briefly, the same way on every page; everything else fades up once
+  gsap.utils.toArray(".issue-head, .onair-head, .annual-head, .origins-head").forEach((head) => later(() => {
     let shade = head.querySelector(".turn-shade");
     if (!shade) {
       shade = document.createElement("span");
       shade.className = "turn-shade";
       head.appendChild(shade);
     }
-    const tl = gsap.timeline({ scrollTrigger: once(head, "top 85%") });
-    tl.add(flow.head(head, shade))
-      .from(head.querySelectorAll(".issue-meta > *, .kicker"), { y: -14, opacity: 0, stagger: 0.04, duration: 0.2 }, 0.15)
-      .from(head.querySelector("h2"), { scale: 1.25, skewX: -10, opacity: 0, duration: 0.32, ease: "back.out(2)" }, 0.18)
-      .from(head.querySelectorAll(".lede, .issue-links, .schools, p:not(.kicker):not(.issue-no)"), { y: 12, opacity: 0, duration: 0.25 }, 0.3)
-      .from(head.querySelector(".page-curl"), { width: 0, height: 0, duration: 0.3, ease: "back.out(2)" }, 0.35);
-    const sfx = head.querySelector(".sfx-word");
-    if (sfx) tl.from(sfx, { scale: 0, rotate: -40, duration: 0.45, ease: "elastic.out(1.1, 0.45)" }, 0.2);
-
-    const panels = page ? page.querySelectorAll(".panel:not(.shop)") : [];
-    if (!panels.length) return;
-    let k = 0;
-    ScrollTrigger.batch(panels, {
-      start: "top 90%",
-      once: true,
-      onEnter: (els) => {
-        let n = 0;
-        els.forEach((el) => {
-          if (el.getBoundingClientRect().bottom < 0) return;
-          const t = gsap.timeline({ delay: Math.min(n++ * 0.09, 0.27) });
-          t.add(flow.panel(el, k++));
-          contentIn(el, t, 0.18);
-        });
-      },
-    });
+    gsap
+      .timeline({ scrollTrigger: once(head, "top 85%") })
+      .fromTo(head, { rotateY: desktop ? -20 : -12, transformOrigin: "0% 50%" }, { rotateY: 0, duration: 0.3, ease: "power2.out", clearProps: "transform" })
+      .fromTo(shade, { opacity: 0.6 }, { opacity: 0, duration: 0.3, ease: "power1.out" }, 0);
   }));
 
-  later(() => ScrollTrigger.batch(".shop, .power, .tv", {
+  later(() => ScrollTrigger.batch(".panel, .power, .tv, .back", {
     start: "top 92%",
     once: true,
-    onEnter: (els) => gsap.from(els, { y: 36, rotateX: -20, transformOrigin: "50% 0%", opacity: 0, stagger: 0.05, duration: 0.38, ease: "back.out(1.6)", clearProps: "transform,opacity" }),
-  }));
-  later(() => ScrollTrigger.batch(".back", {
-    start: "top 95%",
-    once: true,
-    onEnter: (els) => gsap.from(els, { x: 60, rotateY: -35, opacity: 0, stagger: 0.04, duration: 0.34, ease: "power3.out", clearProps: "opacity,transform" }),
+    onEnter: (els) => gsap.from(els.filter((el) => el.getBoundingClientRect().bottom > 0), { ...quiet, stagger: 0.06 }),
   }));
   idle(drain);
 
