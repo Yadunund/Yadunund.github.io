@@ -126,39 +126,15 @@ window.ISSUES = [
         credit: "intrinsic-dev/aic",
       },
       {
-        size: "sq",
-        stat: { k: "5,000+", v: "participants" },
-        caption: "Scale",
-      },
-      {
         size: "wide",
         media: { type: "video", src: "media/aic/run_act_policy.mp4", poster: "media/aic/run_act_policy.jpg" },
         caption: "ACT policy in Gazebo",
         text: "The toolkit: aic_engine orchestrates trials and scores policies automatically in simulation.",
       },
       {
-        size: "wide",
-        media: { type: "img", src: "media/aic/aic_task_board.jpg" },
-        caption: "The task board",
-        text: "SFP modules, NIC cards and SC optical plugs on a modular board.",
-      },
-      {
         size: "sq",
-        stat: { k: "115", v: "countries · 1,600 teams" },
+        stat: { k: "5,000+", v: "participants · 115 countries · 1,600 teams" },
         caption: "Reach",
-      },
-      {
-        size: "sq",
-        media: { type: "video", src: "media/aic/wave_arm_policy_mujoco.mp4", poster: "media/aic/wave_arm_policy_mujoco.jpg" },
-        caption: "Sim-to-sim",
-        text: "Same interfaces in MuJoCo and Isaac Sim.",
-      },
-      {
-        size: "wide",
-        media: { type: "img", src: "media/aic/aic_overview.jpg", contain: true },
-        caption: "Qualification → real workcells",
-        text: "Top teams graduated from Gazebo to Flowstate and the Intrinsic Vision Model, then real hardware.",
-        link: { label: "intrinsic-dev/aic", href: "https://github.com/intrinsic-dev/aic" },
       },
     ],
     links: [
@@ -194,18 +170,6 @@ window.ISSUES = [
       },
       {
         size: "sq",
-        media: { type: "img", src: "media/osra/so_arm_mujoco.jpg" },
-        caption: "Gazebo & MuJoCo",
-        text: "Same bringup across simulators and the real arm.",
-      },
-      {
-        size: "sq",
-        media: { type: "embed", vimeo: "1136205583", thumb: "media/talks/roscon25-physical-ai.jpg" },
-        caption: "ROSCon 2025",
-        text: "ROS 2: The Backbone for Physical AI.",
-      },
-      {
-        size: "wide",
         media: { type: "img", src: "media/osra/paisig-diagram.jpg", contain: true },
         caption: "Data sources",
         text: "Teleop, exoskeletons, VR and human-centric capture, retargeted into ROS training data.",
@@ -302,26 +266,15 @@ window.ISSUES = [
         text: "Zenoh Strikes Back: Tier-1.",
       },
       {
-        size: "sq",
+        size: "tall",
         code: "export RMW_IMPLEMENTATION=rmw_zenoh_cpp\nros2 run rmw_zenoh_cpp rmw_zenohd",
         caption: "Two lines",
         text: "Swap the middleware. Keep your nodes.",
       },
       {
-        size: "sq",
+        size: "wide",
         bubbleOnly: "Tier-1 in ROS 2 Kilted Kaiju.",
         caption: "Milestone",
-      },
-      {
-        size: "sq",
-        media: { type: "embed", vimeo: "1024971621", thumb: "media/talks/roscon24-rmw-zenoh.jpg" },
-        caption: "ROSCon 2024 · Odense",
-        text: "Introducing rmw_zenoh.",
-      },
-      {
-        size: "sq",
-        media: { type: "embed", youtube: "6JwGj-7WdiI", thumb: "media/talks/zum24-zenoh.jpg" },
-        caption: "Zenoh User Meeting 2024",
       },
     ],
     links: [
@@ -383,26 +336,7 @@ window.ISSUES = [
         text: "Coordinated feature freeze, testing, and sync across the ROS 2 core, then kept Rolling moving.",
       },
       {
-        size: "sq",
-        media: { type: "img", src: "media/iron/rolling.png", contain: true },
-        caption: "Rolling",
-        credit: "Artwork © Open Robotics",
-      },
-      {
-        size: "wide",
-        caption: "Governance",
-        text: "Project Management Committee for ROS 2 and Open-RMF under the Open Source Robotics Alliance.",
-        link: { label: "docs.ros.org", href: "https://docs.ros.org/en/rolling/Releases/Release-Iron-Irwini.html" },
-      },
-      {
-        size: "wide",
-        media: { type: "placeholder", art: "arm", path: "media/abb/hero.mp4" },
-        caption: "Maintainer · abb_ros2",
-        text: "ros2_control driver for ABB arms: EGM, RWS, MultiMove and RobotStudio simulation.",
-        link: { label: "abb_ros2", href: "https://github.com/PickNikRobotics/abb_ros2" },
-      },
-      {
-        size: "sq",
+        size: "full",
         caption: "In the press",
         press: [
           { outlet: "The Robot Report", date: "Jun 2022", headline: "ROS 2 driver now available for ABB's robot arms", href: "https://www.therobotreport.com/ros-2-driver-now-available-for-abbs-robot-arms/" },
@@ -442,21 +376,6 @@ window.ISSUES = [
         stat: { k: "RBR50", v: "2021 robotics innovation award" },
         caption: "The Robot Report",
         link: { label: "Winners", href: "https://www.therobotreport.com/2021-rbr50-winners/" },
-      },
-      {
-        size: "sq",
-        media: { type: "embed", youtube: "jUG6CFKPLd0", thumb: "media/talks/fossasia23-digital-twins.jpg" },
-        caption: "FOSSASIA 2023",
-        text: "Generating SLAM maps from digital twins of buildings instead of driving robots around.",
-        link: { label: "sim2nav", href: "https://github.com/Yadunund/sim2nav" },
-      },
-      {
-        size: "wide",
-        caption: "In the press",
-        press: [
-          { outlet: "The Robot Report", date: "Jan 2024", headline: "New version of Open-RMF hits ROS 2", href: "https://www.therobotreport.com/new-version-of-open-rmf-hits-ros2/" },
-          { outlet: "The Robot Report", date: "2021", headline: "Announcing the 2021 RBR50 Robotics Innovation Award Winners", href: "https://www.therobotreport.com/2021-rbr50-winners/" },
-        ],
       },
     ],
     links: [

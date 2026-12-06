@@ -4,5 +4,4 @@ Panels still using a MEDIA INCOMING placeholder, or queued for a better clip. Dr
 
 | Issue | Panel | Expected file |
 |---|---|---|
-| #3 Release Lead: Iron Irwini | Maintainer · abb_ros2 | `media/abb/hero.mp4` |
 | #4 NEXUS Orchestration | Multi-cell line (swap) | `media/nexus/warehouse-demo.mp4` — warehouse world demo to replace `nexus_demo.jpg` |
