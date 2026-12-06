@@ -97,25 +97,7 @@ window.ISSUES = [
         text: "Drawn live: the arm moves in the browser as it moves on the table.",
       },
       {
-        size: "sq",
-        media: { type: "img", src: "media/chessbot/real-rig.jpg" },
-        caption: "The rig",
-        text: "An arm, a board, and one webcam on a mast.",
-      },
-      {
-        size: "sq",
-        media: { type: "img", src: "media/chessbot/ui-calibration.jpg" },
-        caption: "Measures its own board",
-        text: "Guide the gripper to four corners; the arm works out where the board is from its own kinematics.",
-      },
-      {
         size: "wide",
-        media: { type: "img", src: "media/chessbot/rerun.jpg" },
-        caption: "Debugging in Rerun",
-        text: "Joint traces and camera views recorded for every move.",
-      },
-      {
-        size: "sq",
         code: "pixi run router\npixi run sim",
         caption: "No robot needed",
         text: "Open localhost:8000, press New game, and play.",
